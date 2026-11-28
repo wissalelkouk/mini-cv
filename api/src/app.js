@@ -4,13 +4,16 @@ import helmet from "helmet";
 import contactRouter from "./routes/contact.js";
 import portfolioRouter from "./routes/portfolio.js";
 import { notFound, errorHandler } from "./errors.js";
+import { metricsMiddleware, metricsHandler } from "./metrics.js";
 
 const app = express();
 app.set("trust proxy", 1);
+app.use(metricsMiddleware);
 app.use(helmet());
 app.use(cors({ origin: (process.env.CORS_ORIGIN || "http://localhost:3000").split(",") }));
 app.use(express.json({ limit: "10kb" }));
 
+app.get("/metrics", metricsHandler);
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
