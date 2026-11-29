@@ -1,0 +1,30 @@
+{
+  "title": "Portfolio - Kubernetes",
+  "uid": "portfolio-k8s",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "CPU (coeurs) par namespace", "type": "timeseries",
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+     "targets": [{"refId": "A", "legendFormat": "{{namespace}}",
+       "expr": "sum(rate(container_cpu_usage_seconds_total{container!=\"\",namespace=~\"portfolio.*\"}[5m])) by (namespace)"}]},
+    {"id": 2, "title": "Memoire par namespace", "type": "timeseries",
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
+     "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+     "targets": [{"refId": "A", "legendFormat": "{{namespace}}",
+       "expr": "sum(container_memory_working_set_bytes{container!=\"\",namespace=~\"portfolio.*\"}) by (namespace)"}]},
+    {"id": 3, "title": "Nombre de pods en Running", "type": "timeseries",
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+     "targets": [{"refId": "A", "legendFormat": "{{namespace}}",
+       "expr": "sum(kube_pod_status_phase{phase=\"Running\",namespace=~\"portfolio.*\"}) by (namespace)"}]},
+    {"id": 4, "title": "Redemarrages des conteneurs", "type": "timeseries",
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+     "targets": [{"refId": "A", "legendFormat": "{{namespace}}/{{pod}}",
+       "expr": "sum(kube_pod_container_status_restarts_total{namespace=~\"portfolio.*\"}) by (namespace, pod)"}]}
+  ]
+}
