@@ -4,7 +4,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm config set fetch-retries 5 && npm config set fetch-retry-mintimeout 20000 \
+    && npm config set fetch-retry-maxtimeout 120000 \
+    && for i in 1 2 3; do npm ci --omit=dev && break || { echo "échec npm ci, essai $i"; sleep 15; }; done
 COPY prisma ./prisma
 RUN npx prisma generate
 
