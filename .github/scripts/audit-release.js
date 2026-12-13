@@ -14,13 +14,13 @@ if (report.error) {
 }
 
 // npm embarqué dans @semantic-release/npm : plugin non chargé par .releaserc.json
-const EMBEDDED = "node_modules/npm/node_modules/";
+const EMBEDDED = ["node_modules/npm", "node_modules/npm/node_modules/"];
 const blocking = [];
 
 for (const [name, v] of Object.entries(report.vulnerabilities || {})) {
   if (!["high", "critical"].includes(v.severity)) continue;
   const nodes = v.nodes || [];
-  const outside = nodes.filter((n) => !n.startsWith(EMBEDDED));
+  const outside = nodes.filter((n) => !EMBEDDED.some((e) => n === e || n.startsWith(e)));
   if (nodes.length === 0 || outside.length > 0) {
     blocking.push(`${name} (${v.severity}) ${outside.join(", ")}`);
   } else {
