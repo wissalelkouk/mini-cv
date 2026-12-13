@@ -6,6 +6,11 @@ prometheus-node-exporter:
   enabled: false
 kube-state-metrics:
   enabled: true
+  collectors:
+    - pods
+    - deployments
+    - namespaces
+    - nodes
   resources:
     requests:
       cpu: 10m
