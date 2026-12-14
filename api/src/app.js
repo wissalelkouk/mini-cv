@@ -5,9 +5,11 @@ import contactRouter from "./routes/contact.js";
 import portfolioRouter from "./routes/portfolio.js";
 import { notFound, errorHandler } from "./errors.js";
 import { metricsMiddleware, metricsHandler } from "./metrics.js";
+import { correlationMiddleware } from "./correlation.js";
 
 const app = express();
 app.set("trust proxy", 1);
+app.use(correlationMiddleware);
 app.use(metricsMiddleware);
 app.use(helmet());
 app.use(cors({ origin: (process.env.CORS_ORIGIN || "http://localhost:3000").split(",") }));
