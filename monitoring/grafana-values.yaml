@@ -35,5 +35,13 @@ dashboardProviders:
         editable: true
         options:
           path: /var/lib/grafana/dashboards/default
+      - name: api
+        orgId: 1
+        type: file
+        disableDeletion: false
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards/api
 dashboardsConfigMaps:
   default: grafana-dashboard-portfolio
+  api: grafana-dashboard-api
