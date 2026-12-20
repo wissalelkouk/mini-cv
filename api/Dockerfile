@@ -24,4 +24,4 @@ COPY package*.json ./
 COPY src ./src
 USER node
 EXPOSE 4000
-CMD ["sh", "-c", "npx prisma migrate deploy && node src/server.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node --import ./src/tracing.js src/server.js"]
