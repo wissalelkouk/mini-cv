@@ -2,9 +2,7 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package*.json ./
-RUN npm config set fetch-retries 5 && npm config set fetch-retry-mintimeout 20000 \
-    && npm config set fetch-retry-maxtimeout 120000 && npm config set fetch-timeout 300000 \
-    && for i in 1 2 3; do npm ci && break || { echo "échec npm ci, essai $i"; sleep 20; }; done
+RUN npm ci
 
 # 2) Build de l'application
 FROM node:22-alpine AS build

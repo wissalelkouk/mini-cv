@@ -87,8 +87,8 @@ pipeline {
     stage('Build images Docker') {
       steps {
         sh '''
-          docker build -t devsecops-portfolio:${GIT_SHA} -t devsecops-portfolio:latest --build-arg API_URL=http://api:4000 ./portfolio-next
-          docker build -t devsecops-api:${GIT_SHA} -t devsecops-api:latest ./api
+          docker build --network=host -t devsecops-portfolio:${GIT_SHA} -t devsecops-portfolio:latest --build-arg API_URL=http://api:4000 ./portfolio-next
+          docker build --network=host -t devsecops-api:${GIT_SHA} -t devsecops-api:latest ./api
           docker images | grep -E "devsecops-(portfolio|api)"
         '''
       }
