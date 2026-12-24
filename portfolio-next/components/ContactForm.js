@@ -29,7 +29,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+    <form method="post" className="contact-form" onSubmit={handleSubmit} noValidate>
       <label htmlFor="name">Nom</label>
       <input id="name" name="name" autoComplete="name" />
       <label htmlFor="email">Email</label>
