@@ -1,0 +1,44 @@
+pipeline {
+  agent any
+  options { disableConcurrentBuilds() }
+  stages {
+    stage('Dev vers staging') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'github-gitops', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+          sh 'sh ci/promote.sh dev staging'
+        }
+      }
+    }
+    stage('Attente de staging') {
+      steps {
+        timeout(time: 30, unit: 'MINUTES') {
+          input message: 'Argo CD : portfolio-staging est-il Synced et Healthy ?'
+        }
+      }
+    }
+    stage('Test de charge k6') {
+      steps {
+        sh 'docker run --rm -i --network=host --add-host staging.portfolio.local:172.19.145.50 grafana/k6 run - < tests/k6/load-test.js'
+      }
+    }
+    stage('DAST OWASP ZAP') {
+      steps {
+        sh '''
+          mkdir -p zap && chmod 777 zap
+          timeout 30m docker run --rm --network=host \
+            --add-host staging.portfolio.local:172.19.145.50 \
+            -v "$WORKSPACE/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://staging.portfolio.local -r zap-staging.html -I -m 1 -T 10
+        '''
+      }
+      post { always { archiveArtifacts artifacts: 'zap/*.html', allowEmptyArchive: true } }
+    }
+    stage('Staging vers production') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'github-gitops', usernameVariable: 'GH_USER', passwordVariable: 'GH_TOKEN')]) {
+          sh 'sh ci/promote.sh staging production'
+        }
+      }
+    }
+  }
+}
