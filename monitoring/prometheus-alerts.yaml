@@ -1,0 +1,15 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: api-slo
+        rules:
+          - alert: ApiSloDisponibiliteNonRespecte
+            expr: |
+              (sum(rate(http_requests_total{namespace="portfolio",route!~"/api/health|/metrics",status=~"5.."}[5m])) or vector(0))
+              / sum(rate(http_requests_total{namespace="portfolio",route!~"/api/health|/metrics"}[5m])) > 0.01
+            for: 5m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Disponibilité de l'API sous 99 %"
+              runbook_url: "https://github.com/wissalelkouk/mini-cv/blob/main/docs/runbooks/api-disponibilite.md"
