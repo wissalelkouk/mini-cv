@@ -25,6 +25,11 @@ app.get("/api/health", (req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+// Panne simulée pour démontrer le rollback automatique (désactivée par défaut).
+const errorRate = Number(process.env.ERROR_RATE || 0);
+app.use("/api", (req, res, next) =>
+  Math.random() < errorRate ? res.status(500).json({ error: "panne simulée" }) : next()
+);
 app.use("/api", portfolioRouter);
 app.use("/api/contact", contactRouter);
 
