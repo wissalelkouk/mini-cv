@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import contactRouter from "./routes/contact.js";
+import { authRouter } from "./auth.js";
 import portfolioRouter from "./routes/portfolio.js";
 import { notFound, errorHandler } from "./errors.js";
 import { metricsMiddleware, metricsHandler } from "./metrics.js";
@@ -33,6 +34,7 @@ app.use("/api", (req, res, next) =>
 app.use("/api", portfolioRouter);
 app.use("/api/contact", contactRouter);
 
+app.use("/api", authRouter);
 app.use(notFound);
 app.use(errorHandler);
 export default app;
