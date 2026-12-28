@@ -1,5 +1,8 @@
 import { Router } from "express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
+import rateLimit from "express-rate-limit";
+
+const authLimiter = rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: true, legacyHeaders: false });
 
 let jwks;
 export const requireRole = (role) => async (req, res, next) => {
@@ -25,6 +28,6 @@ export const requireRole = (role) => async (req, res, next) => {
 };
 
 export const authRouter = Router();
-authRouter.get("/me", requireRole("user"), (req, res) =>
+authRouter.get("/me", authLimiter, requireRole("user"), (req, res) =>
   res.json({ user: req.user.preferred_username, roles: req.user.realm_access.roles }));
-authRouter.delete("/admin/cache", requireRole("admin"), (req, res) => res.json({ purged: true }));
+authRouter.delete("/admin/cache", authLimiter, requireRole("admin"), (req, res) => res.json({ purged: true }));
