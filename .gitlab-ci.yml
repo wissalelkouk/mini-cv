@@ -1,0 +1,27 @@
+stages: [test, security, build]
+
+test-api:
+  stage: test
+  image: node:22-bookworm-slim
+  script:
+    - cd api && npm ci && npm test
+
+gitleaks:
+  stage: security
+  image: {name: "zricethezav/gitleaks:latest", entrypoint: [""]}
+  variables: {GIT_DEPTH: "0"}
+  script:
+    - gitleaks detect --source . --redact --exit-code 1
+
+semgrep:
+  stage: security
+  image: semgrep/semgrep
+  script:
+    - semgrep scan --config p/javascript --config p/nodejs --severity ERROR --error --metrics=off api
+
+build-scan:
+  stage: build
+  image: docker:28
+  script:
+    - docker build -t api:$CI_COMMIT_SHORT_SHA ./api
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:latest image --skip-db-update --timeout 10m --severity CRITICAL --ignore-unfixed --exit-code 1 api:$CI_COMMIT_SHORT_SHA
