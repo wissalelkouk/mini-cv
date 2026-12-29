@@ -1,0 +1,18 @@
+name: ARC test
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verifier:
+    runs-on: portfolio-runners
+    timeout-minutes: 30
+    steps:
+      - name: Lire le Rollout avec des droits limités
+        run: |
+          base=https://dl.k8s.io/release/v1.37.2/bin/linux/amd64
+          curl -fsSLO "$base/kubectl"
+          echo "$(curl -fsSL "$base/kubectl.sha256")  kubectl" | sha256sum -c
+          chmod +x kubectl
+          hostname
+          ./kubectl -n portfolio get rollouts.argoproj.io api
+          echo "lire les secrets : $(./kubectl auth can-i get secrets -n portfolio || true)"
