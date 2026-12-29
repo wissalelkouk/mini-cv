@@ -2,7 +2,7 @@ stages: [test, security, build]
 
 test-api:
   stage: test
-  image: node:22-bookworm
+  image: node:22-bookworm-slim
   script:
     - cd api && npm ci && npm test
 
@@ -22,9 +22,6 @@ semgrep:
 build-scan:
   stage: build
   image: docker:28
-  services: [docker:28-dind]
-  variables: {DOCKER_TLS_CERTDIR: "/certs"}
   script:
     - docker build -t api:$CI_COMMIT_SHORT_SHA ./api
-    - docker save -o api.tar api:$CI_COMMIT_SHORT_SHA
-    - docker run --rm -v "$PWD:/w" aquasec/trivy:latest image --input /w/api.tar --severity CRITICAL --ignore-unfixed --exit-code 1
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v trivy-cache:/root/.cache/ aquasec/trivy:latest image --skip-db-update --timeout 10m --severity CRITICAL --ignore-unfixed --exit-code 1 api:$CI_COMMIT_SHORT_SHA
