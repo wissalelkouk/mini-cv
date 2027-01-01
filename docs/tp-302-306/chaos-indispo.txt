@@ -1,0 +1,33 @@
+AVANT
+12:06:29 | HTTP 200 0.037012s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+podchaos.chaos-mesh.org/tp-indispo created
+PANNE INJECTEE
+12:06:30 | HTTP 200 0.045426s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:06:45 | HTTP 200 0.013799s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:07:01 | HTTP 502 0.084458s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:07:16 | HTTP 503 0.012415s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:07:31 | HTTP 503 0.007585s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:07:47 | HTTP 503 0.025857s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:08:03 | HTTP 503 0.014874s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:08:18 | HTTP 503 0.010401s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:08:33 | HTTP 503 0.007479s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:08:49 | HTTP 503 0.014562s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:09:05 | HTTP 503 0.013917s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:09:20 | HTTP 503 0.036959s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:09:36 | HTTP 503 0.029035s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:09:51 | HTTP 503 0.024504s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:10:07 | HTTP 503 0.009298s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:10:22 | HTTP 503 0.010747s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:10:40 | HTTP 503 0.029246s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:10:56 | HTTP 503 0.056823s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible
+12:11:12 | HTTP 200 0.026124s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: ApiIndisponible
+12:11:29 | HTTP 200 0.127622s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: ApiIndisponible
+12:11:44 | HTTP 200 0.101664s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: ApiIndisponible
+12:12:00 | HTTP 200 0.025755s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:12:15 | HTTP 200 0.052281s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:12:31 | HTTP 200 0.024834s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:12:46 | HTTP 200 0.010749s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:13:01 | HTTP 200 0.012017s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:13:17 | HTTP 200 0.035309s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:13:33 | HTTP 200 0.019989s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+podchaos.chaos-mesh.org "tp-indispo" deleted from chaos-mesh namespace

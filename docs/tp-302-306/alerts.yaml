@@ -1,0 +1,27 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+    - name: api-slo
+      rules:
+      - alert: ApiSloDisponibiliteNonRespecte
+        annotations:
+          runbook_url: https://github.com/wissalelkouk/mini-cv/blob/main/docs/runbooks/api-disponibilite.md
+          summary: Disponibilité de l'API sous 99 %
+        expr: |
+          (sum(rate(http_requests_total{namespace="portfolio",route!~"/api/health|/metrics",status=~"5.."}[5m])) or vector(0))
+          / sum(rate(http_requests_total{namespace="portfolio",route!~"/api/health|/metrics"}[5m])) > 0.01
+        for: 5m
+        labels: {severity: critical}
+    - name: api-chaos
+      rules:
+      - alert: ApiPodRecree
+        expr: max(kube_pod_created{namespace="portfolio",pod=~"api-.*"}) > time() - 300
+        labels: {severity: info}
+      - alert: ApiIndisponible
+        expr: (sum(kube_pod_status_ready{namespace="portfolio",pod=~"api-.*",condition="true"}) or vector(0)) < 1
+        for: 30s
+        labels: {severity: critical}
+      - alert: ApiReseauLent
+        expr: max(scrape_duration_seconds{namespace="portfolio",pod=~"api-.*"}) > 0.4
+        for: 1m
+        labels: {severity: warning}

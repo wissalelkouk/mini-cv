@@ -1,0 +1,33 @@
+AVANT
+11:54:33 | HTTP 200 0.043347s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+networkchaos.chaos-mesh.org/tp-latence created
+PANNE INJECTEE
+11:54:34 | HTTP 200 0.021113s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+11:54:50 | HTTP 200 1.024269s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+11:55:05 | HTTP 503 0.012079s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+11:55:21 | HTTP 503 0.009698s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+11:55:36 | HTTP 503 0.019012s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+11:55:51 | HTTP 503 0.006637s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+11:56:07 | HTTP 503 0.009861s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiReseauLent
+11:56:22 | HTTP 503 0.015258s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiReseauLent
+11:56:38 | HTTP 503 0.015527s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiReseauLent
+11:56:53 | HTTP 503 0.008003s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiReseauLent
+11:57:09 | HTTP 503 0.017767s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:57:24 | HTTP 503 0.007980s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:57:40 | HTTP 503 0.010311s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:57:55 | HTTP 503 0.012448s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:58:11 | HTTP 503 0.017340s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:58:26 | HTTP 503 0.009300s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:58:42 | HTTP 503 0.010430s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:58:57 | HTTP 503 0.014757s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:59:13 | HTTP 503 0.007603s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:59:28 | HTTP 503 0.009162s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:59:43 | HTTP 200 0.020433s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: ApiIndisponible,ApiReseauLent
+11:59:59 | HTTP 503 0.010675s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:00:14 | HTTP 503 0.012355s | api-6ff6cf88b7-2l7r5 0/1 Running; | alertes: aucune
+12:00:30 | HTTP 200 0.019852s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:00:45 | HTTP 200 0.034656s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:01:01 | HTTP 200 0.011976s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:01:16 | HTTP 200 0.010255s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+12:01:31 | HTTP 200 0.015037s | api-6ff6cf88b7-2l7r5 1/1 Running; | alertes: aucune
+networkchaos.chaos-mesh.org "tp-latence" deleted from chaos-mesh namespace
